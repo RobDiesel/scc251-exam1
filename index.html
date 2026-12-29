@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCC 251: Organic Chemistry — Exam 1 (Spring 2 2025)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand { font-weight: 800; color: var(--primary-dark); font-size: 1.05rem; }
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 2.75rem 1.25rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 840px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
+    .hero p { opacity: 0.92; font-size: 1rem; }
+    .contact-card {
+      margin: 1.25rem auto 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.14);
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .contact-card a { color: #fef08a; text-decoration: none; font-weight: 600; }
+    .contact-card a:hover { text-decoration: underline; }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    .student-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .student-bar input {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      min-width: 240px;
+    }
+    section.q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.75rem;
+    }
+    .q-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .q-pts {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 0.75rem 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.75rem 0; }
+    .sub-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .sub-box label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .sub-box input[type="text"], .sub-box select, .sub-box textarea {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+    .sub-box textarea { min-height: 70px; resize: vertical; }
+    .svg-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+    .options { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.5rem 0; }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.7rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .options label:hover { background: #e2e8f0; }
+    canvas.draw-pad {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+      width: 100%;
+      max-width: 420px;
+      height: 180px;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
+    .feedback {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback.correct { display: block; background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.incorrect { display: block; background: var(--danger-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .feedback.info { display: block; background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .summary-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">SCC 251 · Organic Chemistry — Exam 1</div>
+      <div class="score-pill" id="liveScore">Auto-Graded Score: 0 pts</div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>SCC 251 RC — Exam 1 (Spring 2 2025)</h1>
+      <p>200 total points possible, graded out of 175 points (25 extra credit points built in).</p>
+      <div class="contact-card">
+        <span><strong>Instructor:</strong> Dr. Robert Craig</span>
+        <span><strong>Email:</strong> <a href="mailto:dudleyrobert118662@gmail.com">dudleyrobert118662@gmail.com</a></span>
+        <span><strong>Telegram:</strong> <a href="https://t.me/DrRobD" target="_blank" rel="noopener">@DrRobD</a></span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName" style="font-weight:700;margin-right:0.5rem;">Student Name:</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" />
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-primary" onclick="gradeAll()">Grade All Auto-Graded Questions</button>
+        <button class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <section class="q-card" id="q1">
+      <div class="q-header">
+        <div class="q-title">1. Assign formal charges to the central element</div>
+        <div class="q-pts">4 pts each (12 pts)</div>
+      </div>
+      <div class="grid-3">
+        <div class="sub-box">
+          <div class="svg-box">
+            <svg viewBox="0 0 140 80" width="140" height="80">
+              <text x="64" y="42" font-size="16" font-weight="bold">C</text>
+              <circle cx="67" cy="22" r="2.2"/><circle cx="75" cy="22" r="2.2"/>
+              <line x1="60" y1="38" x2="38" y2="48" stroke="#000" stroke-width="2"/>
+              <line x1="80" y1="38" x2="102" y2="48" stroke="#000" stroke-width="2"/>
+              <line x1="70" y1="46" x2="70" y2="62" stroke="#000" stroke-width="2"/>
+              <text x="24" y="54" font-size="14" font-weight="bold">H</text>
+              <text x="106" y="54" font-size="14" font-weight="bold">H</text>
+              <text x="65" y="75" font-size="14" font-weight="bold">H</text>
+            </svg>
+          </div>
+          <label>Formal charge on C:
+            <select id="q1a">
+              <option value="">-- select --</option>
+              <option value="-1">-1</option><option value="0">0</option><option value="+1">+1</option><option value="-2">-2</option>
+            </select>
+          </label>
+        </div>
+        <div class="sub-box">
+          <div class="svg-box">
+            <svg viewBox="0 0 140 80" width="140" height="80">
+              <text x="64" y="45" font-size="16" font-weight="bold" fill="#2563eb">N</text>
+              <circle cx="60" cy="26" r="2.2"/><circle cx="68" cy="22" r="2.2"/>
+              <circle cx="76" cy="22" r="2.2"/><circle cx="84" cy="26" r="2.2"/>
+              <line x1="60" y1="41" x2="38" y2="50" stroke="#000" stroke-width="2"/>
+              <line x1="80" y1="41" x2="102" y2="50" stroke="#000" stroke-width="2"/>
+              <text x="24" y="56" font-size="14" font-weight="bold">H</text>
+              <text x="106" y="56" font-size="14" font-weight="bold">H</text>
+            </svg>
+          </div>
+          <label>Formal charge on N:
+            <select id="q1b">
+              <option value="">-- select --</option>
+              <option value="-1">-1</option><option value="0">0</option><option value="+1">+1</option><option value="-2">-2</option>
+            </select>
+          </label>
+        </div>
+        <div class="sub-box">
+          <div class="svg-box">
+            <svg viewBox="0 0 140 80" width="140" height="80">
+              <text x="58" y="45" font-size="16" font-weight="bold" fill="#dc2626">O</text>
+              <circle cx="48" cy="36" r="2.2"/><circle cx="48" cy="44" r="2.2"/>
+              <circle cx="60" cy="24" r="2.2"/><circle cx="68" cy="24" r="2.2"/>
+              <circle cx="60" cy="56" r="2.2"/><circle cx="68" cy="56" r="2.2"/>
+              <line x1="74" y1="40" x2="98" y2="40" stroke="#000" stroke-width="2"/>
+              <text x="102" y="45" font-size="14" font-weight="bold">H</text>
+            </svg>
+          </div>
+          <label>Formal charge on O:
+            <select id="q1c">
+              <option value="">-- select --</option>
+              <option value="-1">-1</option><option value="0">0</option><option value="+1">+1</option><option value="-2">-2</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ1()">Check Question 1</button></div>
+      <div class="feedback" id="fb-q1"></div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="q-card" id="q2">
+      <div class="q-header">
+        <div class="q-title">2. Assign any formal charges to carbons, nitrogens, and oxygen</div>
+        <div class="q-pts">4 pts each (12 pts)</div>
+      </div>
+      <p style="font-size:0.92rem;color:var(--muted);margin-bottom:0.75rem;">Enter the formal charge (e.g., <code>-1</code>, <code>0</code>, <code>+1</code>) for the specified atoms:</p>
+      <div class="grid-3">
+        <div class="sub-box">
+          <label>H–O<sup>-</sup> / OH group oxygen (in H–O– with 3 lone pairs):</label>
+          <input type="text" id="q2a" placeholder="-1, 0, or +1" />
+        </div>
+        <div class="sub-box">
+          <label>H<sub>3</sub>N<sup>+</sup>– (ammonium nitrogen with 4 bonds):</label>
+          <input type="text" id="q2b" placeholder="-1, 0, or +1" />
+        </div>
+        <div class="sub-box">
+          <label>N≡C–H (neutral nitrile/cyanide carbon, 4 bonds):</label>
+          <input type="text" id="q2c" placeholder="-1, 0, or +1" />
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ2()">Check Question 2</button></div>
+      <div class="feedback" id="fb-q2"></div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="q-card" id="q3">
+      <div class="q-header">
+        <div class="q-title">3. Which of these molecules is NOT a resonance form of the boxed carbanion (Ph–CH<sup>-</sup>–COCH<sub>3</sub>)?</div>
+        <div class="q-pts">4 pts</div>
+      </div>
+      <div class="options">
+        <label><input type="radio" name="q3" value="A" /> <strong>A</strong> — Negative charge delocalized to the ortho carbon of the benzene ring</label>
+        <label><input type="radio" name="q3" value="B" /> <strong>B</strong> — Negative charge delocalized to the para carbon of the benzene ring</label>
+        <label><input type="radio" name="q3" value="C" /> <strong>C</strong> — Enolate form with negative charge on the carbonyl oxygen (Ph–CH=C(O<sup>-</sup>)–CH<sub>3</sub>)</label>
+        <label><input type="radio" name="q3" value="D" /> <strong>D</strong> — Carbanion moved to the methyl group (Ph–CH<sub>2</sub>–CO–CH<sub>2</sub><sup>-</sup>)</label>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ3()">Check Question 3</button></div>
+      <div class="feedback" id="fb-q3"></div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="q-card" id="q4">
+      <div class="q-header">
+        <div class="q-title">4. Select the pair that represents legal resonance forms</div>
+        <div class="q-pts">4 pts</div>
+      </div>
+      <div class="options">
+        <label><input type="radio" name="q4" value="A" /> <strong>A</strong> — <em>trans</em>-2-butene ↔ <em>cis</em>-2-butene (stereoisomers)</label>
+        <label><input type="radio" name="q4" value="B" /> <strong>B</strong> — 1,3-cyclohexadiene ↔ open-chain hexatriene (broken sigma bond)</label>
+        <label><input type="radio" name="q4" value="C" /> <strong>C</strong> — Methylcyclopentadienyl cation with shifted pi bond &amp; positive charge</label>
+        <label><input type="radio" name="q4" value="D" /> <strong>D</strong> — Acetamide ↔ imidic acid tautomer (moved H atom)</label>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ4()">Check Question 4</button></div>
+      <div class="feedback" id="fb-q4"></div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="q-card" id="q5">
+      <div class="q-header">
+        <div class="q-title">5. Rank the carbocations in order of stability (1 = most stable, 4 = least stable)</div>
+        <div class="q-pts">12 pts (all-or-nothing)</div>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box"><label><strong>A.</strong> Ph–C<sup>+</sup>(CH<sub>3</sub>)<sub>2</sub> (1 phenyl, 2 methyls)</label>
+          <select id="q5a"><option value="">Rank</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="sub-box"><label><strong>B.</strong> Ph<sub>3</sub>C<sup>+</sup> (3 phenyl rings)</label>
+          <select id="q5b"><option value="">Rank</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="sub-box"><label><strong>C.</strong> Ph<sub>2</sub>C<sup>+</sup>–CH<sub>3</sub> (2 phenyls, 1 methyl)</label>
+          <select id="q5c"><option value="">Rank</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="sub-box"><label><strong>D.</strong> Cyclohexyl–C<sup>+</sup>(CH<sub>3</sub>)<sub>2</sub> (no resonance)</label>
+          <select id="q5d"><option value="">Rank</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ5()">Check Question 5</button></div>
+      <div class="feedback" id="fb-q5"></div>
+    </section>
+
+    <!-- Q6 -->
+    <section class="q-card" id="q6">
+      <div class="q-header">
+        <div class="q-title">6. Greater dipole moment &amp; EXPLAIN WHY (without explanation = 1 pt max)</div>
+        <div class="q-pts">4 pts each (12 pts)</div>
+      </div>
+      <div class="grid-3">
+        <div class="sub-box">
+          <label>HF or HCl?</label>
+          <select id="q6a"><option value="">-- select --</option><option value="HF">HF</option><option value="HCl">HCl</option></select>
+          <textarea placeholder="Explain why..."></textarea>
+        </div>
+        <div class="sub-box">
+          <label>CHCl<sub>3</sub> or CCl<sub>2</sub>F<sub>2</sub>?</label>
+          <select id="q6b"><option value="">-- select --</option><option value="CHCl3">CHCl3</option><option value="CCl2F2">CCl2F2</option></select>
+          <textarea placeholder="Explain why..."></textarea>
+        </div>
+        <div class="sub-box">
+          <label>CH<sub>3</sub>NH<sub>2</sub> or CH<sub>3</sub>NO<sub>2</sub>?</label>
+          <select id="q6c"><option value="">-- select --</option><option value="CH3NH2">CH3NH2</option><option value="CH3NO2">CH3NO2</option></select>
+          <textarea placeholder="Explain why..."></textarea>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ6()">Check Selections &amp; Model Explanations</button></div>
+      <div class="feedback" id="fb-q6"></div>
+    </section>
+
+    <!-- Q7 -->
+    <section class="q-card" id="q7">
+      <div class="q-header">
+        <div class="q-title">7. Give the general molecular formula (alkane = C<sub>n</sub>H<sub>2n+2</sub>)</div>
+        <div class="q-pts">6 pts each (24 pts)</div>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box"><label>Cycloalkane:</label><input type="text" id="q7a" placeholder="e.g. CnH2n" /></div>
+        <div class="sub-box"><label>Alkene:</label><input type="text" id="q7b" placeholder="e.g. CnH2n" /></div>
+        <div class="sub-box"><label>Alkyne:</label><input type="text" id="q7c" placeholder="e.g. CnH2n-2" /></div>
+        <div class="sub-box"><label>Cyclic structure with one double bond:</label><input type="text" id="q7d" placeholder="e.g. CnH2n-2" /></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ7()">Check Question 7</button></div>
+      <div class="feedback" id="fb-q7"></div>
+    </section>
+
+    <!-- Q8 -->
+    <section class="q-card" id="q8">
+      <div class="q-header">
+        <div class="q-title">8. Explain the trend in boiling point (n-hexane 69°C → 2-methylpentane 60°C → 2,3-dimethylbutane 58°C → 2,2-dimethylbutane 50°C)</div>
+        <div class="q-pts">10 pts</div>
+      </div>
+      <div class="sub-box">
+        <textarea id="q8a" placeholder="Explain how branching affects surface area and London dispersion forces..."></textarea>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="showModel('fb-q8', 'All four molecules are constitutional isomers (C6H14). As branching increases, the molecule becomes more spherical, decreasing the surface area available for intermolecular contact. This weakens London dispersion forces, requiring less thermal energy to boil, so boiling point decreases from 69°C down to 50°C.')">Show Model Answer</button></div>
+      <div class="feedback" id="fb-q8"></div>
+    </section>
+
+    <!-- Q9 -->
+    <section class="q-card" id="q9">
+      <div class="q-header">
+        <div class="q-title">9. Give the IUPAC name for the following compounds</div>
+        <div class="q-pts">4 pts each (16 pts)</div>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box"><label>1. CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>3</sub></label><input type="text" id="q9a" placeholder="IUPAC name" /></div>
+        <div class="sub-box"><label>2. CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>2</sub>–CH<sub>3</sub></label><input type="text" id="q9b" placeholder="IUPAC name" /></div>
+        <div class="sub-box"><label>3. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–CH(CH<sub>2</sub>CH<sub>3</sub>)–CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></label><input type="text" id="q9c" placeholder="IUPAC name" /></div>
+        <div class="sub-box"><label>4. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–CH(CH<sub>2</sub>CH<sub>3</sub>)–CH(CH<sub>3</sub>)–CH<sub>2</sub>CH<sub>3</sub></label><input type="text" id="q9d" placeholder="IUPAC name" /></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkQ9()">Check Question 9</button></div>
+      <div class="feedback" id="fb-q9"></div>
+    </section>
+
+    <!-- Q10 -->
+    <section class="q-card" id="q10">
+      <div class="q-header">
+        <div class="q-title">10. Draw the structural formula for the following compounds</div>
+        <div class="q-pts">3 pts each (9 pts)</div>
+      </div>
+      <div class="grid-3">
+        <div class="sub-box"><strong>4-ethyloctane</strong><canvas class="draw-pad" id="c10a" width="320" height="160"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c10a')">Clear</button></div>
+        <div class="sub-box"><strong>2-methylnonane</strong><canvas class="draw-pad" id="c10b" width="320" height="160"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c10b')">Clear</button></div>
+        <div class="sub-box"><strong>3,3-dimethylpentane</strong><canvas class="draw-pad" id="c10c" width="320" height="160"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c10c')">Clear</button></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="showModel('fb-q10', 'Self-check: 4-ethyloctane has an 8-carbon chain with a -CH2CH3 at C4. 2-methylnonane has a 9-carbon chain with a -CH3 at C2. 3,3-dimethylpentane has a 5-carbon chain with two -CH3 groups on C3.')">Show Self-Check Guide</button></div>
+      <div class="feedback" id="fb-q10"></div>
+    </section>
+
+    <!-- Q11 -->
+    <section class="q-card" id="q11">
+      <div class="q-header">
+        <div class="q-title">11. Draw the potential energy diagram for the rotation of butane (label axes, Newman projections, conformation names)</div>
+        <div class="q-pts">25 pts total</div>
+      </div>
+      <canvas class="draw-pad" id="c11" width="600" height="220" style="max-width:600px;height:220px;"></canvas>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="clearCanvas('c11')">Clear Canvas</button>
+        <button class="btn btn-secondary" onclick="showModel('fb-q11', 'Axes: Potential Energy (kJ/mol) vs. Dihedral Angle (0° to 360°). Conformations: 0°/360° Totally Eclipsed (syn-periplanar, highest energy ~19 kJ/mol), 60°/300° Gauche (~3.8 kJ/mol), 120°/240° Partially Eclipsed (~16 kJ/mol), 180° Anti (lowest energy, 0 kJ/mol).')">Show Model Answer</button>
+      </div>
+      <div class="feedback" id="fb-q11"></div>
+    </section>
+
+    <!-- Q12 -->
+    <section class="q-card" id="q12">
+      <div class="q-header">
+        <div class="q-title">12. Provide 2 resonance structures for the allylic cation next to oxygen (CH<sub>2</sub>=CH–CH<sup>+</sup>–O–CH<sub>3</sub>)</div>
+        <div class="q-pts">10 pts each (20 pts)</div>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box"><strong>Resonance Structure 1 (Pi bond shift)</strong><canvas class="draw-pad" id="c12a" width="360" height="160"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c12a')">Clear</button></div>
+        <div class="sub-box"><strong>Resonance Structure 2 (Oxygen lone pair donation)</strong><canvas class="draw-pad" id="c12b" width="360" height="160"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c12b')">Clear</button></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="showModel('fb-q12', 'Structure 1: <sup>+</sup>CH2–CH=CH–O–CH3 (pi bond shifts to adjacent C–C). Structure 2 (major contributor, all octets filled): CH2=CH–CH=O<sup>+</sup>–CH3 (lone pair on oxygen forms a C=O double bond).')">Show Model Answer</button></div>
+      <div class="feedback" id="fb-q12"></div>
+    </section>
+
+    <!-- Q13 -->
+    <section class="q-card" id="q13">
+      <div class="q-header">
+        <div class="q-title">13. Newman projections for 2,3-dimethylbutane looking down the C2–C3 bond</div>
+        <div class="q-pts">10 pts each (20 pts)</div>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box"><strong>Most Stable Conformation</strong><canvas class="draw-pad" id="c13a" width="320" height="180"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c13a')">Clear</button></div>
+        <div class="sub-box"><strong>Least Stable Conformation</strong><canvas class="draw-pad" id="c13b" width="320" height="180"></canvas><button class="btn btn-secondary" style="margin-top:0.4rem;" onclick="clearCanvas('c13b')">Clear</button></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="showModel('fb-q13', 'Most Stable: Staggered conformation where the H on C2 is anti to the H on C3, minimizing methyl–methyl gauche interactions (only 2 gauche interactions instead of 3). Least Stable: Totally eclipsed conformation where both methyl groups on C2 eclipse methyl groups on C3 (maximum steric + torsional strain).')">Show Model Answer</button></div>
+      <div class="feedback" id="fb-q13"></div>
+    </section>
+
+    <div class="summary-box">
+      <h2 id="finalSummary">Complete the questions above and click “Grade All Auto-Graded Questions”</h2>
+      <p style="color:var(--muted);margin-top:0.35rem;font-size:0.92rem;">Drawing and free-response questions include model answers for self-assessment and instructor review.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p><strong>SCC 251 Organic Chemistry — Dr. Robert Craig</strong></p>
+    <p>Email: <a href="mailto:dudleyrobert118662@gmail.com">dudleyrobert118662@gmail.com</a> · Telegram: <a href="https://t.me/DrRobD" target="_blank" rel="noopener">@DrRobD</a></p>
+  </footer>
+
+  <script>
+    // Drawing Pads
+    document.querySelectorAll("canvas.draw-pad").forEach(canvas => {
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+      const start = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+    });
+
+    function clearCanvas(id) {
+      const c = document.getElementById(id);
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function setFb(id, ok, msg) {
+      const el = document.getElementById(id);
+      el.className = "feedback " + (ok ? "correct" : "incorrect");
+      el.innerHTML = msg;
+    }
+
+    function showModel(id, msg) {
+      const el = document.getElementById(id);
+      el.className = "feedback info";
+      el.innerHTML = "<strong>Model Answer:</strong> " + msg;
+    }
+
+    const scores = {};
+    function updateTotal() {
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      document.getElementById("liveScore").textContent = `Auto-Graded Score: ${total} pts`;
+      document.getElementById("finalSummary").textContent = `Current Auto-Graded Score: ${total} pts (out of 80 auto-graded pts; remaining 120 pts are drawn/explained)`;
+    }
+
+    function checkQ1() {
+      let pts = 0;
+      if (document.getElementById("q1a").value === "-1") pts += 4;
+      if (document.getElementById("q1b").value === "-1") pts += 4;
+      if (document.getElementById("q1c").value === "-1") pts += 4;
+      scores.q1 = pts;
+      setFb("fb-q1", pts === 12, `Score: ${pts}/12. Answers: C = -1 (4 - 2 - 3 = -1), N = -1 (5 - 4 - 2 = -1), O = -1 (6 - 6 - 1 = -1).`);
+      updateTotal();
+    }
+
+    function checkQ2() {
+      let pts = 0;
+      if (document.getElementById("q2a").value.trim() === "-1") pts += 4;
+      if (document.getElementById("q2b").value.trim() === "+1" || document.getElementById("q2b").value.trim() === "1") pts += 4;
+      if (document.getElementById("q2c").value.trim() === "0") pts += 4;
+      scores.q2 = pts;
+      setFb("fb-q2", pts === 12, `Score: ${pts}/12. Answers: O = -1, N = +1, C = 0.`);
+      updateTotal();
+    }
+
+    function checkQ3() {
+      const sel = document.querySelector('input[name="q3"]:checked');
+      const pts = sel && sel.value === "D" ? 4 : 0;
+      scores.q3 = pts;
+      setFb("fb-q3", pts === 4, `Score: ${pts}/4. Correct answer is <strong>D</strong> because moving the charge to the CH<sub>3</sub> group requires moving a hydrogen atom (breaking a sigma bond).`);
+      updateTotal();
+    }
+
+    function checkQ4() {
+      const sel = document.querySelector('input[name="q4"]:checked');
+      const pts = sel && sel.value === "C" ? 4 : 0;
+      scores.q4 = pts;
+      setFb("fb-q4", pts === 4, `Score: ${pts}/4. Correct answer is <strong>C</strong> (only pi electrons shift around the ring; no sigma bonds or atoms move).`);
+      updateTotal();
+    }
+
+    function checkQ5() {
+      const a = document.getElementById("q5a").value;
+      const b = document.getElementById("q5b").value;
+      const c = document.getElementById("q5c").value;
+      const d = document.getElementById("q5d").value;
+      const pts = (b === "1" && c === "2" && a === "3" && d === "4") ? 12 : 0;
+      scores.q5 = pts;
+      setFb("fb-q5", pts === 12, `Score: ${pts}/12. Correct order: <strong>B (1, most stable) &gt; C (2) &gt; A (3) &gt; D (4, least stable)</strong>. More phenyl rings = more resonance delocalization.`);
+      updateTotal();
+    }
+
+    function checkQ6() {
+      let pts = 0;
+      if (document.getElementById("q6a").value === "HF") pts += 2;
+      if (document.getElementById("q6b").value === "CHCl3") pts += 2;
+      if (document.getElementById("q6c").value === "CH3NO2") pts += 2;
+      scores.q6 = pts;
+      setFb("fb-q6", pts === 6, `Selection score: ${pts}/6 (full 12 pts require your written explanation). Answers: <strong>HF</strong> (F is more electronegative than Cl), <strong>CHCl<sub>3</sub></strong> (asymmetric dipole; CCl<sub>2</sub>F<sub>2</sub> partially cancels), <strong>CH<sub>3</sub>NO<sub>2</sub></strong> (strongly polar nitro group).`);
+      updateTotal();
+    }
+
+    function norm(s) { return s.toLowerCase().replace(/\s+/g, ""); }
+    function checkQ7() {
+      let pts = 0;
+      if (norm(document.getElementById("q7a").value) === "cnh2n") pts += 6;
+      if (norm(document.getElementById("q7b").value) === "cnh2n") pts += 6;
+      if (norm(document.getElementById("q7c").value) === "cnh2n-2") pts += 6;
+      if (norm(document.getElementById("q7d").value) === "cnh2n-2") pts += 6;
+      scores.q7 = pts;
+      setFb("fb-q7", pts === 24, `Score: ${pts}/24. Answers: Cycloalkane = C<sub>n</sub>H<sub>2n</sub>, Alkene = C<sub>n</sub>H<sub>2n</sub>, Alkyne = C<sub>n</sub>H<sub>2n-2</sub>, Cyclic alkene = C<sub>n</sub>H<sub>2n-2</sub>.`);
+      updateTotal();
+    }
+
+    function checkQ9() {
+      let pts = 0;
+      const v1 = norm(document.getElementById("q9a").value);
+      const v2 = norm(document.getElementById("q9b").value);
+      const v3 = norm(document.getElementById("q9c").value);
+      const v4 = norm(document.getElementById("q9d").value);
+      if (v1 === "2-methylpropane" || v1 === "isobutane") pts += 4;
+      if (v2 === "2-methylbutane" || v2 === "isopentane") pts += 4;
+      if (v3 === "4-ethylheptane") pts += 4;
+      if (v4 === "4-ethyl-3-methylheptane") pts += 4;
+      scores.q9 = pts;
+      setFb("fb-q9", pts === 16, `Score: ${pts}/16. Answers: 1. 2-methylpropane, 2. 2-methylbutane, 3. 4-ethylheptane, 4. 4-ethyl-3-methylheptane.`);
+      updateTotal();
+    }
+
+    function gradeAll() {
+      checkQ1(); checkQ2(); checkQ3(); checkQ4(); checkQ5(); checkQ6(); checkQ7(); checkQ9();
+    }
+  </script>
+</body>
+</html>
